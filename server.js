@@ -25,7 +25,7 @@ app.use(require('./middleware/errorMiddleware'));
 async function start() {
   require('./utils/generateToken').signingKey();
   await storage.initialize();
-  const server = app.listen(port, '127.0.0.1');
+  const server = app.listen(port, '0.0.0.0');
   server.on('listening', () => {
     console.log(`Support API listening on port ${server.address().port}`);
   });
